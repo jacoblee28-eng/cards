@@ -1,5 +1,5 @@
 // 離線快取：只快取 App 本身的檔案，不碰任何卡片資料
-const CACHE = 'cards-v1.0.0';
+const CACHE = 'cards-v1.0.1';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'vault.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 

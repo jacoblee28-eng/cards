@@ -1,6 +1,6 @@
 import * as V from './vault.js';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 
 // ---------- 狀態 ----------
 let session = null;          // { key, salt, iterations }，鎖住時為 null
@@ -254,9 +254,9 @@ function askPassword(titleText, hint = '') {
   });
 }
 
-function pickFile(accept) {
+function pickFile(accept, capture) {
   return new Promise(resolve => {
-    const inp = h('input', { type: 'file', accept: accept || false, class: 'hidden' });
+    const inp = h('input', { type: 'file', accept: accept || false, capture: capture || false, class: 'hidden' });
     inp.addEventListener('change', () => { busyOutside = false; touch(); resolve(inp.files[0] || null); inp.remove(); });
     inp.addEventListener('cancel', () => { busyOutside = false; resolve(null); inp.remove(); });
     document.body.append(inp);
@@ -623,10 +623,11 @@ function openEdit(orig) {
   const drawPhoto = () => photoBox.replaceChildren(
     c.photo ? h('img', { class: 'face', src: c.photo, alt: '卡面預覽' }) : h('div', { class: 'muted small' }, '還沒有卡面照片'),
     h('div', { class: 'row-btns' },
-      h('button', { type: 'button', onclick: takePhoto }, c.photo ? '換一張' : '拍照或選照片'),
+      h('button', { type: 'button', onclick: () => takePhoto('environment') }, '拍照'),
+      h('button', { type: 'button', onclick: () => takePhoto() }, '選照片'),
       c.photo && h('button', { type: 'button', onclick: () => { c.photo = null; drawPhoto(); } }, '移除照片')));
-  async function takePhoto() {
-    const f = await pickFile('image/*');
+  async function takePhoto(capture) {
+    const f = await pickFile('image/*', capture);
     if (!f) return;
     try { c.photo = await shrinkImage(f); drawPhoto(); }
     catch { toast('讀不到這張照片'); }
