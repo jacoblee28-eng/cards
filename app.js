@@ -1,6 +1,6 @@
 import * as V from './vault.js';
 
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 
 // ---------- 狀態 ----------
 let session = null;          // { key, salt, iterations }，鎖住時為 null
